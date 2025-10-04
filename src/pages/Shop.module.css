@@ -1,0 +1,230 @@
+/* ================= SHELL ================= */
+.shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: #fafafa;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, sans-serif;
+  color: #222;
+}
+
+/* ================= FILTERS ================= */
+.filters {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.filtersRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search input {
+  width: 280px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #ddd;
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border 0.2s;
+}
+.search input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74,144,226,0.15);
+}
+
+.selects {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.selects select,
+.price input {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  background: #fff;
+  font-size: 0.85rem;
+  outline: none;
+}
+.selects select:focus,
+.price input:focus {
+  border-color: #4a90e2;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* toggle switches */
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.toggles button {
+  border: none;
+  background: #eee;
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.toggles button:hover {
+  background: #ddd;
+}
+.toggles .toggled {
+  background: #4a90e2;
+  color: white;
+}
+
+/* ================= META ================= */
+.meta {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  align-items: center;
+}
+
+.pill {
+  background: #f0f4ff;
+  border: 1px solid #d0dbff;
+  color: #2a4ac0;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.clear {
+  background: transparent;
+  border: none;
+  color: #c00;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* ================= GRID ================= */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+.grid.compact {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+.grid.comfortable {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+/* ================= CARD SKELETON ================= */
+.card {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.skeleton {
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse {
+  0% { background-color: #f2f2f2; }
+  50% { background-color: #e0e0e0; }
+  100% { background-color: #f2f2f2; }
+}
+
+.sImg {
+  height: 140px;
+  border-radius: 0.75rem;
+}
+.sLine {
+  height: 12px;
+  border-radius: 6px;
+}
+.sLine.short {
+  width: 60%;
+}
+.sPrice {
+  height: 14px;
+  width: 40%;
+  border-radius: 6px;
+}
+.sBtn {
+  height: 32px;
+  border-radius: 8px;
+}
+
+/* ================= EMPTY/ERROR STATES ================= */
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.emptyIco {
+  font-size: 2.2rem;
+}
+.muted {
+  color: #666;
+  margin: 0.25rem 0 1rem;
+}
+.retry {
+  border: none;
+  padding: 0.6rem 1.2rem;
+  background: #4a90e2;
+  color: white;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.retry:hover {
+  background: #3576c8;
+}
+
+/* ================= PAGER ================= */
+.pager {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.pager button {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pager button:hover {
+  background: #f5f5f5;
+}
+.pager button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Infinite sentinel */
+.loadMoreSentinel {
+  height: 60px;
+}

@@ -1,0 +1,106 @@
+:root{
+  --brand:#48cfad; --ink:#393c45; --muted:#9aa3b2;
+  --surface:#fff; --line:#e6e8ef; --shadow:0 13px 21px -5px rgba(0,0,0,.3);
+}
+
+/* Contenedor 3D */
+.space{
+  position:relative; perspective:800px; transform-style:preserve-3d;
+  width:100%; max-width:340px; margin:0 auto;
+}
+
+/* Card base */
+.card{
+  position:relative; width:100%; aspect-ratio: 335 / 500;
+  transform-style:preserve-3d; transition:transform .15s ease, box-shadow .15s ease, top .15s ease, left .15s ease;
+}
+.animate{ top:-2px; left:-2px; box-shadow:var(--shadow); }
+.flip180{ transform:rotateY(180deg); }
+
+.front,.back{
+  position:absolute; inset:0; background:#fff; border-radius:12px; overflow:hidden;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden;
+}
+.back{ transform:rotateY(180deg); }
+
+/* Sombra */
+.shadow{ position:absolute; inset:-5px; opacity:0; display:none; }
+.animate .shadow{ display:block; opacity:.75; background:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.2)); }
+.shadowBack{ display:block; opacity:1; background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,.1)); }
+
+/* Imagen y overlay */
+.mainImg{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#f6f7fb; }
+.overlay{ position:absolute; inset:0; background:var(--brand); opacity:0; }
+.animate .overlay{ opacity:.65; transition:opacity .2s ease; }
+
+/* Badge descuento */
+.discount{
+  position:absolute; top:10px; right:10px; z-index:2;
+  background:#fff1f1; color:#b91c1c; border:1px solid #ffd5d5;
+  font:700 12px/1 ui-sans-serif,system-ui; padding:6px 8px; border-radius:999px;
+}
+
+/* CTA “Ver más” */
+.viewDetails{
+  position:absolute; top:115px; left:50%; transform:translateX(-50%);
+  border:2px solid #fff; color:#fff; font:700 15px/1.1 ui-sans-serif,system-ui;
+  padding:10px 0; width:152px; text-transform:uppercase; background:transparent; opacity:0; cursor:pointer;
+}
+.animate .viewDetails{ opacity:1; transition:all .2s ease; }
+.viewDetails:hover{ background:#fff; color:var(--brand); }
+
+/* Stats front */
+.stats{ position:absolute; left:0; right:0; bottom:0; }
+.statsIn{
+  background:#fff; padding:24px 28px 28px; min-height:120px;
+}
+.price{ float:right; color:var(--brand); font:600 20px/1 ui-sans-serif,system-ui; }
+.name{ font:600 18px/1.25 ui-sans-serif,system-ui; color:var(--ink); display:block; margin-right:74px; }
+.desc{ font-size:14px; color:#b1b1b3; margin-top:2px; }
+
+.options{ margin-top:10px; }
+.options strong{ display:block; font:700 13px/1 ui-sans-serif,system-ui; color:#393c45; }
+.options span{ display:block; color:#969699; font-size:13px; margin:6px 0 8px; }
+.colors{ display:flex; gap:6px; align-items:center; }
+.colorDot{ width:15px; height:15px; border-radius:50%; border:1px solid #e8e9eb; }
+
+/* Back: carrusel */
+.carousel{ position:absolute; inset:0; overflow:hidden; }
+.carousel ul{ position:absolute; top:0; left:0; height:100%; display:flex; transition:left .3s ease; }
+.slide{ min-width:100%; height:100%; }
+.slide img{ width:100%; height:100%; object-fit:contain; background:#f6f7fb; }
+
+/* Flechas */
+.arrow{ position:absolute; top:50%; transform:translateY(-50%); width:50px; height:55px; background:#eee; opacity:.85; cursor:pointer; border:none; }
+.prev{ left:0; }
+.next{ right:0; }
+.arrow span{ position:absolute; width:15px; height:2px; background:#48cfad; left:50%; top:50%; transform-origin:center; }
+.prev span:first-child{ transform:translate(-50%,-50%) rotate(135deg); }
+.prev span:last-child { transform:translate(-50%,-50%) rotate(45deg); }
+.next span:first-child{ transform:translate(-50%,-50%) rotate(45deg); }
+.next span:last-child { transform:translate(-50%,-50%) rotate(135deg); }
+
+/* Botón volver (X) */
+.flipBack{ position:absolute; top:14px; right:14px; width:30px; height:30px; background:transparent; border:none; cursor:pointer; }
+.cx,.cy{ position:absolute; right:0; top:14px; height:3px; width:30px; background:#d2d5dc; }
+.cy{ transform:rotate(45deg); }
+.cx{ transform:rotate(135deg); }
+.flipBack:hover .cx,.flipBack:hover .cy{ background:#979ca7; }
+
+/* CTAs abajo (back) */
+.ctaRow{
+  position:absolute; left:0; right:0; bottom:14px; display:flex; gap:10px; justify-content:center;
+}
+.primary{
+  background:#2563eb; color:#fff; border:none; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer;
+}
+.primary:hover{ filter:brightness(.96); }
+.outline{ background:#fff; color:#2563eb; border:1px solid #2563eb; }
+.ghost{ background:#fff; border:1px solid #e6e8ef; border-radius:10px; padding:10px 16px; cursor:pointer; }
+.ghost:hover{ border-color:#cfd6e3; }
+
+/* Responsivo: en móviles, reduce altura y desactiva hover/overlay intrusivo */
+@media (max-width: 640px){
+  .viewDetails{ opacity:1; }
+  .animate .overlay{ opacity:.45; }
+}

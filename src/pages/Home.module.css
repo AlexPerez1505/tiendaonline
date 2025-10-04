@@ -1,0 +1,161 @@
+/* Todo está NAMESPACED con prefijo hm- para no chocar con globales */
+/* Variables locales; NO tocan :root global */
+.hmHome{
+  --hm-ink:#0b1220;
+  --hm-muted:#6b7280;
+  --hm-line:#e5e7eb;
+  --hm-brand:#6366f1;
+  --hm-bg:#f7f8fb;
+  --hm-card:#ffffff;
+  --hm-glass:rgba(255,255,255,.75);
+
+  width:100%;
+  /* evita scroll horizontal por "breakout" */
+  overflow-x: clip;
+  /* asegura altura mínima de pantalla en cualquier SO/navegador */
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--hm-bg);
+}
+
+/* sección estándar (solo Home) */
+.hmSection{ max-width:1100px; margin:0 auto; padding:64px 18px; }
+
+/* Full-bleed: ocupa 100% del ancho ignorando contenedor padre */
+.hmBreakout{
+  width:100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+/* ===== HERO ===== */
+.hmHero{
+  position:relative;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(1000px 600px at -10% -10%, #dbe7ff 0%, rgba(219,231,255,0) 60%),
+    radial-gradient(900px 600px at 110% 0%, #f4e8ff 0%, rgba(244,232,255,0) 60%),
+    linear-gradient(180deg,#ffffff,#f6f7fb 70%, #f6f7fb);
+  padding-block: clamp(56px, 8vh, 120px);
+
+  /* Alto de pantalla seguro */
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+@supports (min-height: 100svh){
+  .hmHero{ min-height: 100svh; }
+}
+
+/* Contenedor interno del hero */
+.hmHeroContainer{ width:100%; max-width:1280px; margin:0 auto; padding-inline: clamp(16px, 3vw, 28px); }
+.hmHeroInner{ max-width:980px; margin-inline:auto; text-align:center; position:relative; z-index:2; }
+
+/* Blobs decorativos */
+.hmBlob{
+  position:absolute; width:520px; height:520px; filter: blur(52px);
+  opacity:.55; border-radius:50%;
+  background: radial-gradient(closest-side, #9fc5ff , transparent 70%);
+  animation: hm-blob 16s ease-in-out infinite;
+}
+.hmB1{ left:-120px; top:-100px; }
+.hmB2{ right:-140px; top:-120px; background: radial-gradient(closest-side, #f7bfff , transparent 70%); animation-delay: -3s; }
+@keyframes hm-blob { 0%,100%{ transform: translateY(0) scale(1);} 50%{ transform: translateY(18px) scale(1.06);} }
+
+/* Tipografía y botones (variables locales) */
+.hmDisplay{ font-size: clamp(32px, 6vw, 58px); line-height:1.05; margin:10px 0 12px; letter-spacing:-.02em; color:var(--hm-ink); }
+.hmLead{ max-width:760px; margin:0 auto 18px; color:var(--hm-muted); font-size:clamp(15px, 2vw, 18px); }
+.hmTag{ display:inline-block; background:#eef2ff; color:#3730a3; font-weight:700; padding:8px 12px; border-radius:999px; letter-spacing:.2px; }
+.hmGrad{ background:linear-gradient(90deg,#4338ca,#06b6d4,#22c55e); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hmEm{ font-weight:700; }
+
+.hmCtaRow{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
+.hmBtn{ background:var(--hm-brand); color:#fff; border:0; padding:11px 16px; border-radius:12px; cursor:pointer; font-weight:700; transition: transform .15s ease; }
+.hmBtn:hover{ transform:translateY(-1px); }
+.hmBtnGhost{ background:#fff; color:var(--hm-ink); border:1px solid var(--hm-line); }
+.hmBtnBrand{ background:var(--hm-brand); }
+
+/* KPIs */
+.hmKpis{ display:flex; gap:14px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+.hmKpi{ background:#fff; border:1px solid var(--hm-line); border-radius:14px; padding:10px 14px; min-width:150px; box-shadow:0 10px 24px rgba(2,6,23,.06); }
+.hmKpiN{ font-size:20px; font-weight:800 }
+.hmKpiT{ color:var(--hm-muted); font-size:13px; }
+
+/* ===== MARCAS ===== */
+.hmBrands{ padding:28px 0; }
+.hmMarquee{ overflow:hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.hmTrack{ display:flex; gap:24px; animation: hm-scrollx 22s linear infinite; width:max-content; padding:0 18px; }
+.hmBrandPill{ border:1px dashed #cbd5e1; padding:8px 12px; border-radius:999px; color:#334155; background:#fff; white-space:nowrap; }
+@keyframes hm-scrollx { from{ transform: translateX(0);} to{ transform: translateX(-50%);} }
+
+/* ===== FEATURES ===== */
+.hmGrid{ display:grid; grid-template-columns: repeat(12, 1fr); gap:16px; }
+.hmFeatures .hmGlass{ grid-column: span 6; }
+@media (max-width: 900px){ .hmFeatures .hmGlass{ grid-column: 1/-1; } }
+
+.hmCard{ background:var(--hm-card); border:1px solid var(--hm-line); border-radius:18px; padding:16px; box-shadow:0 12px 30px rgba(2,6,23,.06); }
+.hmGlass{ background: var(--hm-glass); backdrop-filter: blur(8px); }
+.hmCardHead{ display:flex; gap:10px; align-items:center; margin-bottom:8px; }
+.hmIcon{ width:42px; height:42px; display:grid; place-items:center; border-radius:12px; background:#eef2ff; color:#4338ca; }
+.hmSvg{ width:22px; height:22px }
+
+/* ===== PASOS ===== */
+.hmAlt{ background:linear-gradient(180deg,#fff,rgba(99,102,241,.06)); border-radius:24px; }
+.hmGrid2{ display:grid; grid-template-columns: 1.05fr .95fr; gap:18px; }
+@media (max-width: 900px){ .hmGrid2{ grid-template-columns: 1fr; } }
+.hmStickyCard{ position:sticky; top:16px; background:#fff; border:1px solid var(--hm-line); border-radius:18px; padding:18px; box-shadow:0 10px 24px rgba(2,6,23,.06); }
+.hmVlist{ display:flex; flex-direction:column; gap:12px; }
+.hmStep{ display:flex; gap:12px; background:#fff; border:1px solid var(--hm-line); border-radius:16px; padding:14px; align-items:flex-start; }
+.hmBadge{ width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:#eef2ff; color:#3730a3; font-weight:800; }
+
+/* ===== TESTIMONIOS / CTA ===== */
+.hmTesti{ display:grid; grid-template-columns: repeat(12,1fr); gap:16px; margin:14px 0 28px; }
+.hmTcard{ grid-column: span 4; }
+@media (max-width: 900px){ .hmTcard{ grid-column: 1/-1; } }
+.hmTcard p{ font-size:16px; margin:0 0 8px 0 }
+.hmCtaFinal{ text-align:center; background:#fff; border:1px solid var(--hm-line); border-radius:18px; padding:20px; box-shadow:0 10px 24px rgba(2,6,23,.06); }
+
+/* utilidades locales */
+.hmH2{ font-size: clamp(22px, 4vw, 32px); margin:0 0 14px; color:var(--hm-ink); }
+.hmCenter{ text-align:center }
+.hmMuted{ color:var(--hm-muted); }
+/* —— Stack de productos —— */
+.hmStackHead{ max-width:620px; margin:0 auto 8px; padding:0 18px; }
+.hmStack{ position:relative; width:100%; }
+
+/* Grid interno de cada tarjeta */
+.hmCardGrid{ display:grid; grid-template-columns:1fr; gap:18px; height:100%; }
+@media (min-width: 900px){ .hmCardGrid{ grid-template-columns:1.1fr 1fr; gap:24px; } }
+
+.hmCardMedia{
+  position:relative; height:180px; border:1px solid var(--hm-line);
+  border-radius:20px; overflow:hidden; background:#fff;
+}
+.hmCardMedia img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+
+.hmCardInfo{ display:flex; flex-direction:column; justify-content:space-between; }
+.hmPill{ display:inline-flex; align-items:center; gap:8px; font-size:12px; color:var(--hm-muted); }
+.hmDot{ width:8px; height:8px; border-radius:999px; background:var(--hm-brand); display:inline-block; }
+.hmCardTitle{ margin:8px 0 4px; font-size:26px; line-height:1.2; letter-spacing:-0.01em; }
+.hmCardDesc{ color:var(--hm-muted); margin:6px 0 0; }
+
+.hmCardFoot{ display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:16px; }
+.hmLabel{ font-size:12px; color:var(--hm-muted); }
+.hmPrice{ font-size:26px; font-weight:800; letter-spacing:-0.02em; }
+.hmActions{ display:flex; gap:10px; flex-wrap:wrap; }
+
+/* Botones variantes que ya usas */
+.hmBtnDark{ background:#0b1220; color:#fff; }
+.hmBtnDark:hover{ filter:brightness(1.05); }
+.hmBtnOutline{ background:#fff; color:var(--hm-ink); border:1px solid var(--hm-line); }
+.hmBtnOutline:hover{ background:#f8fafc; }
+/* ===== HERO Threads (fondo reactbits) ===== */
+.hmThreadsWrap{
+  position:absolute; inset:0;
+  pointer-events:none; /* puro decorativo */
+}
+.hmThreads{
+  position:absolute; inset:0;
+  opacity:.7; /* baja un poco para que no opaque texto */
+}
